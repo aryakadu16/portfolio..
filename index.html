@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arya Kadu · Frontend Developer</title>
+<meta name="description" content="Portfolio of Arya Kadu, Computer Engineering student and frontend developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#170E19; --container:#30202F; --card:#493447; --silver:#B9A1B5;
+  --text:#F1EAF0; --text2:#C8BBC8; --border:#70566D; --hi:#D7BFD2;
+  --hand:'Cormorant Garamond',Georgia,serif; --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--text2);font:400 1rem/1.7 var(--sans);overflow-x:hidden;
+  background-image:radial-gradient(60rem 30rem at 50% -10%,rgba(112,86,109,.28),transparent 70%);background-repeat:no-repeat}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:5.5rem 1.25rem 3rem}
+
+/* nav */
+.nav{position:fixed;top:.9rem;left:50%;transform:translateX(-50%);z-index:20;background:rgba(48,32,47,.92);backdrop-filter:blur(8px);
+  border:1px solid var(--border);border-radius:999px;padding:.35rem;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100% - 1.5rem)}
+.nav ul{list-style:none;padding:0;display:flex;gap:.1rem}
+.nav a{display:block;padding:.4rem .9rem;border-radius:999px;text-decoration:none;font-size:.88rem;color:var(--text2);transition:background .25s,color .25s}
+.nav a:hover{color:var(--text)}
+.nav a.active{background:var(--silver);color:var(--bg);font-weight:600}
+.nav-toggle{display:none;background:none;border:0;color:var(--text);font:500 .9rem var(--sans);padding:.4rem 1rem;cursor:pointer;width:100%}
+
+/* hero */
+.hero{position:relative;text-align:left;padding:3.5rem 0 3rem 1rem;border-left:1px solid var(--border);margin:0 0 2rem 1rem}
+.hand{font-family:var(--hand);font-style:italic;font-size:1.4rem;color:var(--hi)}
+.hand.big{font-size:2.2rem}
+h1{font-family:var(--hand);font-style:italic;font-weight:600;font-size:clamp(3.6rem,13vw,6.5rem);line-height:1;color:var(--text);margin:.1em 0 .25em -.03em}
+.title{font-family:var(--serif);color:var(--text);font-size:clamp(1rem,2.6vw,1.2rem)}
+.tagline{margin:.6rem 0 1.5rem;max-width:34ch;font-family:var(--hand);font-style:italic;font-size:1.3rem;color:var(--text2)}
+.sparkle{position:absolute;fill:var(--silver);opacity:.7}
+.s1{width:22px;top:2.2rem;right:12%}
+.s2{width:11px;top:4.6rem;right:7%;fill:var(--hi)}
+.social{display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--silver);background:transparent;color:var(--text);
+  font:500 .9rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{background:var(--silver);color:var(--bg);transform:translateY(-2px)}
+.btn.solid{background:var(--silver);color:var(--bg)}
+.btn.solid:hover{background:var(--hi)}
+
+/* accordion */
+.accordion{display:grid;gap:.8rem}
+.acc{background:var(--container);border:1px solid var(--border);border-radius:1.4rem;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:border-color .3s}
+.acc:nth-child(even){margin-left:1.2rem}
+.acc:hover,.acc.open{border-color:var(--silver)}
+.acc h2{font:inherit}
+.acc-head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:1rem;width:100%;padding:1.2rem 1.4rem;cursor:pointer;border-radius:1.4rem}
+.acc-head:focus-visible{outline:2px solid var(--hi);outline-offset:-4px}
+.hand-num{font-family:var(--hand);font-style:italic;font-size:1.4rem;color:var(--silver);min-width:2ch}
+.acc-title{flex:1;font-family:var(--serif);font-size:clamp(1.05rem,3.4vw,1.4rem);color:var(--text)}
+.chev{width:.6rem;height:.6rem;border-right:2px solid var(--silver);border-bottom:2px solid var(--silver);transform:rotate(45deg);transition:transform .35s;margin-right:.3rem}
+.acc.open .chev{transform:rotate(225deg)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.acc-body[hidden]{display:grid}
+.acc.open .acc-body{grid-template-rows:1fr}
+.acc-body>.inner{overflow:hidden;min-height:0;padding:0 1.4rem;visibility:hidden;transition:padding .4s,visibility .4s}
+.acc.open .acc-body>.inner{padding:.2rem 1.4rem 1.6rem;visibility:visible}
+.inner p+p{margin-top:.9rem}
+.inner h3{font-family:var(--serif);font-weight:500;font-size:1.1rem;color:var(--text)}
+.meta{color:var(--hi);font-size:.9rem}
+
+/* timeline */
+.timeline{list-style:none;padding:0 0 0 1.4rem;border-left:1px dashed var(--border);display:grid;gap:1.3rem}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-1.78rem;top:.55rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--silver)}
+.when{font-family:var(--hand);font-style:italic;font-size:1.15rem;color:var(--hi)}
+
+/* skills / badges */
+.group+.group{margin-top:1.2rem}
+.group h3{margin-bottom:.5rem}
+.badges{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0}
+.badge{padding:.2rem .8rem;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem}
+
+/* projects */
+.cards{display:grid;gap:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:1.1rem;padding:1.3rem;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--silver)}
+.card .sub{font-family:var(--hand);font-style:italic;color:var(--hi);font-size:1.1rem}
+.card p{margin:.5rem 0 .8rem;font-size:.95rem}
+.card .badges{margin-bottom:1rem}
+.card .badge{background:var(--container);font-size:.78rem}
+.card .social{align-items:center}
+.nolink{color:var(--text2);font-size:.85rem;font-style:italic}
+
+.ach li,.certs li{margin-bottom:.6rem}
+.ach,.certs{list-style:none;padding:0}
+.ach b,.certs b{color:var(--text);font-weight:600}
+.contact{text-align:center;padding-top:.5rem}
+.contact .social{justify-content:center;margin-top:1.2rem}
+.foot{text-align:center;margin-top:2.5rem;font-family:var(--hand);font-style:italic;font-size:1.1rem;color:var(--silver)}
+.top{position:fixed;right:1.2rem;bottom:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;border:1px solid var(--silver);background:var(--container);color:var(--text);font-size:1.2rem;cursor:pointer;z-index:15;transition:background .2s,color .2s}
+.top:hover{background:var(--silver);color:var(--bg)}
+
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:640px){
+  .nav{width:calc(100% - 1.5rem);border-radius:1.4rem}
+  .nav-toggle{display:block}
+  .nav ul{display:none;flex-direction:column;padding:.3rem 0}
+  .nav.open ul{display:flex}
+  .nav a{padding:.6rem 1rem}
+  .acc:nth-child(even){margin-left:0}
+  .hero{margin-left:.4rem;padding-left:.9rem}
+  .acc-head{padding:1rem}
+  .acc-body>.inner,.acc.open .acc-body>.inner{padding-left:1rem;padding-right:1rem}
+  .btn{flex:1 1 auto;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <ul id="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about-section">About</a></li>
+    <li><a href="#projects-section">Projects</a></li>
+    <li><a href="#skills-section">Skills</a></li>
+    <li><a href="#experience-section">Experience</a></li>
+    <li><a href="#contact-section">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <header class="hero" id="home">
+    <p class="hand">hello, I'm</p>
+    <h1>Arya Kadu</h1>
+    <p class="title">Computer Engineering Student | Frontend Developer</p>
+    <p class="tagline">“Building things with code, curiosity and creativity.”</p>
+    <div class="social" id="hero-social"></div>
+    <svg class="sparkle s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/></svg>
+    <svg class="sparkle s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/></svg>
+  </header>
+
+  <div class="accordion" id="accordion">
+
+    <section class="acc" id="about-section">
+      <h2><button class="acc-head" aria-expanded="false" aria-controls="about"><span class="hand-num">01</span><span class="acc-title">About me</span><span class="chev" aria-hidden="true"></span></button></h2>
+      <div class="acc-body" id="about" role="region" hidden><div class="inner">
+        <p>I'm a Computer Engineering student who likes the moment a blank page turns into something people can actually use. Frontend development is where I spend most of my time, building small, practical web apps like a reading tracker, a business site and a few cafés and fashion brands that exist only in my browser.</p>
+        <p>I care about the details that make an interface feel considered: spacing, type, how a button responds. I think of UI/UX as a creative craft as much as a technical one.</p>
+        <p>I'm also curious about what's next. I explore modern technologies and AI tools like ChatGPT, Gemini and Claude, and I enjoy finding ways to fold them into how I learn and build.</p>
+      </div></div>
+    </section>
+
+    <section class="acc" id="education-section">
+      <h2><button class="acc-head" aria-expanded="false" aria-controls="education"><span class="hand-num">02</span><span class="acc-title">Education</span><span class="chev" aria-hidden="true"></span></button></h2>
+      <div class="acc-body" id="education" role="region" hidden><div class="inner">
+        <ol class="timeline">
+          <li><span class="when">2025 – 2029</span><h3>Bachelor of Engineering</h3><p>Sinhgad Institute of Technology</p><p class="meta">CGPA: 8.73/10</p></li>
+          <li><span class="when">2025</span><h3>Senior Secondary (XII)</h3><p>Sinhgad Public School, Pune</p><p class="meta">Percentage: 74.20%</p></li>
+          <li><span class="when">2023</span><h3>Secondary (X)</h3><p>Auxilium Convent High School, Lonavala</p><p class="meta">Percentage: 86.60%</p></li>
+        </ol>
+      </div></div>
+    </section>
+
+    <section class="acc" id="skills-section">
+      <h2><button class="acc-head" aria-expanded="false" aria-controls="skills"><span class="hand-num">03</span><span class="acc-title">Technical skills</span><span class="chev" aria-hidden="true"></span></button></h2>
+      <div class="acc-body" id="skills" role="region" hidden><div class="inner" id="skills-list"></div></div>
+    </section>
+
+    <section class="acc" id="projects-section">
+      <h2><button class="acc-head" aria-expanded="false" aria-controls="projects"><span class="hand-num">04</span><span class="acc-title">Featured projects</span><span class="chev" aria-hidden="true"></span></button></h2>
+      <div class="acc-body" id="projects" role="region" hidden><div class="inner"><div class="cards" id="project-list"></div></div></div>
+    </section>
+
+    <section class="acc" id="experience-section">
+      <h2><button class="acc-head" aria-expanded="false" aria-controls="experience"><span class="hand-num">05</span><span class="acc-title">Experience &amp; activities</span><span class="chev" aria-hidden="true"></span></button></h2>
+      <div class="acc-body" id="experience" role="region" hidden><div class="inner"><ol class="timeline" id="exp-list"></ol></div></div>
+    </section>
+
+    <section class="acc" id="achievements-section">
+      <h2><button class="acc-head" aria-expanded="false" aria-controls="achievements"><span class="hand-num">06</span><span class="acc-title">Achievements &amp; certifications</span><span class="chev" aria-hidden="true"></span></button></h2>
+      <div class="acc-body" id="achievements" role="region" hidden><div class="inner" id="ach-list"></div></div>
+    </section>
+
+    <section class="acc" id="contact-section">
+      <h2><button class="acc-head" aria-expanded="false" aria-controls="contact"><span class="hand-num">07</span><span class="acc-title">Contact me</span><span class="chev" aria-hidden="true"></span></button></h2>
+      <div class="acc-body" id="contact" role="region" hidden><div class="inner contact">
+        <p class="hand big">Let's Connect ♡</p>
+        <p>Have a project, opportunity or idea in mind? I'd love to hear from you.</p>
+        <p class="meta" id="email-line"></p>
+        <div class="social" id="contact-social"></div>
+      </div></div>
+    </section>
+
+  </div>
+  <footer class="foot">Made by Arya Kadu</footer>
+</main>
+
+<button class="top" id="top" aria-label="Back to top" hidden>↑</button>
+<script>
+/* =====================================================
+   CONFIG — edit this block. Leave a URL as "" and its
+   button is hidden automatically (no fake links).
+   ===================================================== */
+const CONFIG = {
+  email: "kaduarya777@gmail.com",
+  linkedin: "",   // TODO: paste your LinkedIn profile URL
+  github: "",     // TODO: paste your GitHub profile URL
+};
+
+const PROJECTS = [
+  { title: "AVENOR", sub: "Intelligent Communication. Effortless Control.",
+    desc: "An AI-powered email management and communication platform designed to simplify inbox management and improve productivity. Features include email organization, priority identification, categorization, follow-up tracking, draft management and a centralized workspace.",
+    tech: ["HTML5","CSS","Node.js","Express.js","REST APIs","Supabase","DBMS","Git","GitHub"],
+    live: "https://avenor.embarko.app/", github: "" },
+  { title: "AryaVerse", sub: "Interactive Personal Portfolio",
+    desc: "A personalized interactive portfolio showcasing development skills, creative thinking, personal branding and UI/UX design.",
+    tech: ["HTML5","CSS","JavaScript"], live: "https://aryakadu16.github.io/website/",
+     github: "https://github.com/aryakadu16/website" },
+  { title: "The Book Nook", sub: "Personal Reading Tracker",
+    desc: "A web-based reading management platform for tracking books, reading sessions, quotes and statistics, with calendar tracking and AI-powered tools.",
+    tech: ["HTML","CSS","JavaScript","Firebase"], live: "https://aryakadu16.github.io/thebook.nook/", github: "https://github.com/aryakadu16/thebook.nook" },  
+  { title: "Arya Construction", sub: "Business Website",
+    desc: "A responsive business website featuring smooth scrolling, an animated 3D hero section, interactive service catalogue and client enquiry form.",
+    tech: ["HTML","CSS","JavaScript"], live: "https://aryakadu16.github.io/aryaconstruction/", github: "https://github.com/aryakadu16/aryaconstruction" },
+  { title: "Cloud & Crumbs Café", sub: "Fictional café website",
+    desc: "A premium fictional café website featuring an interactive digital menu, customer review gallery, responsive layouts and animations.",
+    tech: ["HTML","CSS","JavaScript"], live: "https://aryakadu16.github.io/website/",
+     github: "https://github.com/aryakadu16/website" },
+  { title: "Lunera", sub: "Luxury Fashion Website",
+    desc: "A fictional luxury fashion brand website focused on contemporary styling, modern minimalism and responsive layouts.",
+    tech: ["HTML","CSS","JavaScript"], live: "https://aryakadu16.github.io/lunera.com/",
+     github: "https://github.com/aryakadu16/lunera.com" },
+  { title: "Personal Portfolio Websites", sub: "Several iterations",
+    desc: "Multiple portfolio iterations showcasing technical skills, academic details and interactive features, including a genre-based book recommendation system.",
+    tech: ["HTML","CSS","JavaScript"], live: "https://aryakadu16.github.io/portfolio/",
+     github: "https://github.com/aryakadu16/portfolio" },
+];
+
+const SKILLS = {
+  "Web Development": ["HTML","CSS","JavaScript","React","Bootstrap","PHP"],
+  "Programming": ["Python","JavaScript"],
+  "Database and Tools": ["DBMS","VS Code","Git","GitHub"],
+  "AI and Creative Tools": ["Prompt Engineering","ChatGPT","Gemini","Claude","Canva","Image Editing","Video Editing"],
+};
+
+const EXPERIENCE = [
+  { when: "2026 – Present", title: "Campus Ambassador", org: "TechFest, IIT Bombay",
+    text: "Campus-level promotions and student outreach for one of Asia's largest science and technology festivals." },
+  { when: "2026", title: "Student Promoter", org: "ChatGPT Promotional Campaign",
+    text: "Encouraged students to explore AI tools through engagement and promotional activities." },
+  { when: "June 2026 – Present", title: "Instagram Content Creator & Strategist", org: "@seen.btw.pages",
+    text: "Run a travel and lifestyle page with short-form video, tracking reach, watch time and shares to refine content." },
+  { when: "2026", title: "Volunteer Organizer", org: "Morphosis Hackathon, Sinhgad Institute of Technology",
+    text: "Helped plan and run a college-wide hackathon: event flow, hospitality and participant support." },
+];
+
+const ACHIEVEMENTS = [
+  ["Devengers ChatGPT Quiz", "Rank 11 among 3,500+ ranked participants."],
+  ["Code Launch 2 Competition", "1st Runner-Up (2nd Rank)."],
+  ["Hackathon Participant", "Participation in multiple hackathon events."],
+];
+const CERTS = [
+  ["Game On: Imagine The Impossible", "Google Student Ambassador Program 2026"],
+  ["Full Stack Web Development With AI", "Internshala Trainings, 8-week program"],
+  ["Code Launch 2", "ACM Sinhgad Institute of Technology"],
+  ["Viksit Bharat Young Leaders Dialogue 2027", "Online Dialogue Quiz"],
+];
+const CERT_IMAGES = {};
+
+/* ===================== helpers ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+}
+function link(label, href, cls = "btn", mail = false) {
+  if (!href) return null;             
+  const a = el("a", cls, label);
+  a.href = href;
+  if (!mail) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  return a;
+}
+function add(parent, ...kids) { kids.forEach(k => k && parent.append(k)); return parent; }
+
+/* ===================== render ===================== */
+const mailto = CONFIG.email ? "mailto:" + CONFIG.email : "";
+["hero-social", "contact-social"].forEach(id => {
+  const box = $("#" + id);
+  add(box, link("GitHub", CONFIG.github), link("LinkedIn", CONFIG.linkedin), link("Email", mailto, "btn solid", true));
+});
+$("#email-line").textContent = "Email: " + CONFIG.email;
+
+const skills = $("#skills-list");
+Object.entries(SKILLS).forEach(([group, items]) => {
+  const g = el("div", "group"), ul = el("ul", "badges");
+  items.forEach(i => ul.append(el("li", "badge", i)));
+  add(g, el("h3", "", group), ul); skills.append(g);
+});
+
+const plist = $("#project-list");
+PROJECTS.forEach(p => {
+  const c = el("article", "card"), ul = el("ul", "badges"), row = el("div", "social");
+  p.tech.forEach(t => ul.append(el("li", "badge", t)));
+  add(row, link("View Live", p.live, "btn solid"), link("GitHub", p.github));
+  if (!row.children.length) row.append(el("span", "nolink", "Links coming soon"));
+  add(c, el("h3", "", p.title), el("p", "sub", p.sub), el("p", "", p.desc), ul, row);
+  c.children[1].className = "sub";
+  plist.append(c);
+});
+
+const exp = $("#exp-list");
+EXPERIENCE.forEach(e => {
+  const li = el("li");
+  add(li, el("span", "when", e.when), el("h3", "", e.title), el("p", "meta", e.org), el("p", "", e.text));
+  exp.append(li);
+});
+
+const ach = $("#ach-list");
+const g1 = el("div", "group"), g2 = el("div", "group");
+const l1 = el("ul", "ach"), l2 = el("ul", "certs");
+ACHIEVEMENTS.forEach(([t, d]) => { const li = el("li"); add(li, el("b", "", t + " "), document.createTextNode("— " + d)); l1.append(li); });
+CERTS.forEach(([t, d]) => {
+  const li = el("li"); add(li, el("b", "", t + " "), document.createTextNode("— " + d));
+  if (CERT_IMAGES[t]) { const a = link("Preview", CERT_IMAGES[t], "btn"); a.style.marginLeft = ".5rem"; li.append(a); }
+  l2.append(li);
+});
+add(g1, el("h3", "", "Achievements"), l1);
+add(g2, el("h3", "", "Certifications and training"), l2);
+add(ach, g1, g2);
+
+/* ===================== accordion ===================== */
+const secs = [...document.querySelectorAll(".acc")];
+function setOpen(sec, open) {
+  const btn = $(".acc-head", sec), body = $(".acc-body", sec);
+  sec.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", open);
+  body.hidden = !open;
+  body.style.display = "grid";   
+}
+secs.forEach(sec => {
+  $(".acc-head", sec).addEventListener("click", () => {
+    const willOpen = !sec.classList.contains("open");
+    secs.forEach(s => setOpen(s, s === sec && willOpen));
+  });
+});
+
+/* ===================== navigation ===================== */
+const nav = $(".nav"), toggle = $(".nav-toggle");
+toggle.addEventListener("click", () => {
+  const o = nav.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", o);
+});
+const navLinks = [...document.querySelectorAll(".nav a")];
+navLinks.forEach(a => a.addEventListener("click", e => {
+  const target = $(a.getAttribute("href"));
+  if (!target) return;
+  e.preventDefault();
+  secs.forEach(s => setOpen(s, s === target));
+  target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false);
+}));
+
+const trackIds = navLinks.map(a => a.getAttribute("href").slice(1));
+const topBtn = $("#top");
+function onScroll() {
+  const y = window.scrollY + window.innerHeight * 0.35;
+  let current = "home";
+  trackIds.forEach(id => { const n = document.getElementById(id); if (n && n.offsetTop <= y) current = id; });
+ 
+  const order = [...document.querySelectorAll("#home, .acc")];
+  const idx = order.findLastIndex(n => n.offsetTop <= y);
+  if (idx > -1 && !trackIds.includes(order[idx].id)) {
+    for (let i = idx; i >= 0; i--) if (trackIds.includes(order[i].id)) { current = order[i].id; break; }
+  }
+  navLinks.forEach(a => {
+    const on = a.getAttribute("href") === "#" + current;
+    a.classList.toggle("active", on);
+    on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  });
+  topBtn.hidden = window.scrollY < 500;
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+onScroll();
+topBtn.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+
+/* one gentle reveal for the section list */
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
+  secs.forEach(s => { s.classList.add("reveal"); io.observe(s); });
+}
+</script>
+</body>
+</html>
